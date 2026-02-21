@@ -1,0 +1,44 @@
+{
+  "name": "checkout-upsell-app",
+  "private": true,
+  "scripts": {
+    "build": "remix vite:build",
+    "dev": "shopify app dev",
+    "lint": "eslint --cache --cache-location ./node_modules/.cache/eslint .",
+    "setup": "prisma generate && prisma migrate deploy",
+    "config:link": "shopify app config link",
+    "generate": "shopify app generate",
+    "deploy": "shopify app deploy",
+    "config:use": "shopify app config use",
+    "env": "shopify app env",
+    "start": "remix-serve ./build/server/index.js",
+    "docker-start": "npm run setup && npm run start",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.16.1",
+    "@shopify/shopify-app-remix": "^3.2.0",
+    "@shopify/shopify-app-session-storage-prisma": "^5.0.4",
+    "@shopify/polaris": "^13.3.0",
+    "isbot": "^5.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@remix-run/node": "^2.10.0",
+    "@remix-run/react": "^2.10.0",
+    "@remix-run/serve": "^2.10.0",
+    "prisma": "^5.16.1"
+  },
+  "devDependencies": {
+    "@remix-run/dev": "^2.10.0",
+    "@shopify/api-codegen-preset": "^1.1.1",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.3.2",
+    "vite": "^5.3.4",
+    "vite-tsconfig-paths": "^4.3.2",
+    "vitest": "^2.0.3"
+  },
+  "workspaces": [
+    "extensions/*"
+  ]
+}

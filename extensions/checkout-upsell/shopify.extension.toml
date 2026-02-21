@@ -1,0 +1,35 @@
+api_version = "2024-10"
+
+[[extensions]]
+type = "ui_extension"
+name = "Checkout Upsell"
+handle = "checkout-upsell"
+
+  [[extensions.targeting]]
+  module = "./src/Checkout.jsx"
+  target = "purchase.checkout.block.render"
+
+  [extensions.settings]
+    [[extensions.settings.fields]]
+    key = "heading_text"
+    type = "single_line_text_field"
+    name = "Heading text"
+    description = "Text shown above the recommended product"
+
+    [[extensions.settings.fields]]
+    key = "max_products"
+    type = "number_integer"
+    name = "Max products to show"
+    description = "Maximum number of upsell products displayed (1–4)"
+
+    [[extensions.settings.fields]]
+    key = "cta_text"
+    type = "single_line_text_field"
+    name = "Add to cart button text"
+    description = "Label on the add button (e.g. 'Add to order')"
+
+    [[extensions.settings.fields]]
+    key = "show_price"
+    type = "boolean"
+    name = "Show product price"
+    description = "Display the product price next to the title"

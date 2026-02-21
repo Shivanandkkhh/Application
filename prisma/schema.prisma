@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Shopify session storage
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+}
+
+// Manual upsell rules set by the merchant
+model UpsellRule {
+  id                  String   @id @default(cuid())
+  shop                String
+  triggerProductId    String   // GID of the cart product that triggers the upsell
+  triggerProductTitle String
+  upsellProductId     String   // GID of the product to upsell
+  upsellProductTitle  String
+  upsellVariantId     String   // GID of the variant to add to cart
+  upsellImageUrl      String?
+  upsellPrice         String?  // Display price
+  discountPercent     Float?   // Optional checkout discount
+  position            Int      @default(0) // Display order
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([shop, triggerProductId])
+  @@index([shop, isActive])
+}
+
+// Extension-level app settings per shop
+model AppSettings {
+  id                String  @id @default(cuid())
+  shop              String  @unique
+  headingText       String  @default("You might also like")
+  maxProducts       Int     @default(2)
+  useNativeFallback Boolean @default(true) // Fall back to Shopify's productRecommendations
+  updatedAt         DateTime @updatedAt
+}

@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+/.cache
+/build
+/public/build
+/dist
+*.local
+.env
+.shopify/
+prisma/dev.db
+prisma/dev.db-journal
+prisma/migrations/
+extensions/*/node_modules/
+extensions/*/dist/
